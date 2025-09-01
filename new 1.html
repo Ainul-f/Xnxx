@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>18+ Adult Movie</title>
+  <style>
+    body { font-family: Arial; background: #111; color: white; padding: 20px; }
+    .hidden { display: none; }
+    .gif { width: 300px; margin-top: 10px; border-radius: 5px; }
+    .comment { background: #222; padding: 10px; margin-top: 10px; border-left: 3px solid #f00; }
+  </style>
+</head>
+<body>
+
+  <div id="ageCheck">
+    <h2>🔞 Warning: 18+ Content</h2>
+    <p>This site contains adult content. Are you 18 or older?</p>
+    <button onclick="allowAccess()">Yes, I am 18+</button>
+    <button onclick="denyAccess()">No, Exit</button>
+  </div>
+
+  <div id="mainContent" class="hidden">
+    <h2>🎬 Movie: Hot Night (18+)</h2>
+    <p>Enjoy the latest adult movie in HD</p>
+
+    <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3bjAxbnFlbGg1cmVsd3M4ZGRjd2RyanJwM3U0OGZucTkwYmRjM2dqdyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/sXR1Lyui5SEmI/giphy.gif" class="gif" alt="GIF">
+
+    <br><br>com
+    <a href="https://farphrasedirect.com/qdu8tt0293?key=d56d9311e4948f09fea3ffe40ecbc1e7." target="_blank">
+      <button>⬇️ Play Full Video</button>
+    </a>
+
+    <h3>💬 Comments:</h3>
+    <input type="text" id="username" placeholder="Your Name"><br><br>
+    <textarea id="commentInput" rows="3" cols="40" placeholder="Write a comment..."></textarea><br><br>
+    <button onclick="postComment()">Post Comment</button>
+
+    <div id="comments"></div>
+  </div>
+
+  <script>
+    function allowAccess() {
+      document.getElementById("ageCheck").style.display = "none";
+      document.getElementById("mainContent").style.display = "block";
+    }
+
+    function denyAccess() {
+      document.body.innerHTML = "<h2>Access Denied. You must be 18+ to enter.</h2>";
+    }
+
+    function postComment() {
+      const username = document.getElementById("username").value.trim();
+      const commentText = document.getElementById("commentInput").value.trim();
+
+      if (!username || !commentText) {
+        alert("Please enter your name and comment.");
+        return;
+      }
+
+      const commentDiv = document.createElement("div");
+      commentDiv.className = "comment";
+
+      commentDiv.innerHTML = `<strong>${username}</strong>: ${commentText}`;
+      document.getElementById("comments").appendChild(commentDiv);
+      document.getElementById("commentInput").value = "";
+    }
+  </script>
+
+</body>
+</html>
